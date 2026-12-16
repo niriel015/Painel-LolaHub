@@ -1,10 +1,459 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LolaHub — Universo de Projetos</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#060a12;
+  --panel:rgba(15,24,39,.78);
+  --cyan:#22d3ee;
+  --blue:#3988ff;
+  --text:#f4f8ff;
+  --muted:#91a2b9;
+  --border:rgba(120,190,255,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:
+  radial-gradient(ellipse at 15% 15%,rgba(0,150,255,.16),transparent 40%),
+  radial-gradient(ellipse at 85% 45%,rgba(0,220,230,.10),transparent 38%),
+  radial-gradient(ellipse at 50% 100%,rgba(30,70,180,.14),transparent 45%);
+}
+body:after{
+  content:"";position:fixed;inset:0;z-index:-1;opacity:.17;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+button{font:inherit;cursor:pointer}
+.nav-wrap{
+  position:fixed;top:18px;left:50%;transform:translateX(-50%);
+  z-index:100;width:min(950px,calc(100% - 28px));
+}
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 16px;border:1px solid var(--border);
+  border-radius:20px;background:rgba(7,14,26,.78);
+  backdrop-filter:blur(24px);box-shadow:0 15px 55px #0008;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-1px}
+.logo{
+  width:38px;height:38px;border-radius:12px;
+  display:grid;place-items:center;font-size:21px;font-weight:900;
+  color:#03111b;background:linear-gradient(135deg,#6cf4ff,#328cff);
+  box-shadow:0 0 24px #22d3ee55;
+}
+.brand span{color:var(--cyan)}
+.nav-links{display:flex;gap:7px;align-items:center}
+.nav-links button,.mobile-menu button{
+  background:transparent;border:0;color:#aabbd0;padding:11px 14px;
+  border-radius:12px;font-size:13px;font-weight:700;transition:.25s;
+}
+.nav-links button:hover,.nav-links button.active{
+  background:#22d3ee15;color:var(--cyan);
+}
+.nav-links .donate-nav{
+  background:linear-gradient(120deg,#1e9bd7,#2867d8);
+  color:white;padding:11px 17px;
+}
+.menu-toggle{display:none;background:none;border:0;color:white;font-size:24px}
+main{padding-top:120px}
+.page{display:none;animation:appear .4s ease}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero{
+  max-width:1120px;margin:auto;min-height:570px;padding:90px 25px 70px;
+  display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;padding:9px 13px;
+  border:1px solid #22d3ee35;background:#22d3ee0c;border-radius:30px;
+  color:#75eaff;font-size:11px;font-weight:800;letter-spacing:1.3px;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:#28e4c5;box-shadow:0 0 12px #28e4c5}
+h1{font-size:clamp(43px,6vw,76px);line-height:1.04;letter-spacing:-4px;margin:25px 0}
+.gradient{
+  background:linear-gradient(100deg,#fff 5%,#62e9ff 48%,#5791ff 95%);
+  color:transparent;background-clip:text;
+}
+.hero p,.section-desc{color:var(--muted);line-height:1.8;font-size:15px;max-width:520px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{
+  border:1px solid var(--border);border-radius:13px;padding:14px 20px;
+  background:#101c2e;color:white;font-weight:800;font-size:13px;transition:.25s;
+}
+.btn.primary{background:linear-gradient(120deg,#18b9d5,#3475ef);border:0;box-shadow:0 8px 30px #168bdb38}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.15)}
+.orbit-area{height:390px;display:grid;place-items:center;position:relative}
+.orbit{
+  width:290px;height:290px;border:1px solid #31c9f13d;border-radius:50%;
+  display:grid;place-items:center;position:relative;
+  box-shadow:0 0 90px #128bc51c,inset 0 0 70px #128bc51c;
+  animation:rotate 22s linear infinite;
+}
+.orbit:before,.orbit:after{
+  content:"";position:absolute;border:1px solid #368dff30;border-radius:50%;
+}
+.orbit:before{inset:25px}.orbit:after{inset:-30px}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.orbit-logo{
+  width:130px;height:130px;border-radius:36px;display:grid;place-items:center;
+  font-size:80px;font-weight:900;color:#03131e;
+  background:linear-gradient(145deg,#80f5ff,#2786ff);
+  box-shadow:0 0 70px #1bbde966;animation:counter 22s linear infinite;
+}
+@keyframes counter{to{transform:rotate(-360deg)}}
+.orbit-point{position:absolute;width:13px;height:13px;border-radius:50%;background:#5cecff;box-shadow:0 0 20px #5cecff}
+.point1{top:30px;right:35px}.point2{bottom:35px;left:5px;background:#528cff}
+.stats{
+  max-width:1000px;margin:0 auto 80px;padding:0 20px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
+}
+.stat,.feature,.project-card,.donation-card{
+  border:1px solid var(--border);background:var(--panel);
+  backdrop-filter:blur(15px);border-radius:19px;padding:24px;
+}
+.stat strong{display:block;font-size:27px;margin-bottom:6px}
+.stat span{font-size:12px;color:var(--muted)}
+.section{max-width:1100px;margin:auto;padding:45px 22px 100px}
+.section-head{text-align:center;margin-bottom:38px}
+.section-head h2{font-size:clamp(30px,4vw,45px);letter-spacing:-2px;margin-bottom:12px}
+.section-head p{color:var(--muted);font-size:14px;line-height:1.7}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature .feature-icon{
+  width:45px;height:45px;border-radius:13px;background:#22d3ee15;
+  color:#56e8ff;display:grid;place-items:center;font-size:20px;margin-bottom:18px;
+}
+.feature h3{font-size:16px;margin-bottom:10px}
+.feature p{color:var(--muted);font-size:13px;line-height:1.7}
+.page-title{text-align:center;padding:30px 20px 35px}
+.page-title h2{font-size:clamp(35px,5vw,55px);letter-spacing:-2px;margin-bottom:12px}
+.page-title p{color:var(--muted);font-size:14px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:28px}
+.search{
+  width:min(360px,100%);padding:13px 16px;border-radius:12px;
+  border:1px solid var(--border);background:#0c1726;color:white;outline:none;
+}
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+.filters button{
+  padding:11px 14px;border:1px solid var(--border);border-radius:10px;
+  color:#aebed1;background:#0d1725;font-size:12px;font-weight:700;
+}
+.filters button.active{color:var(--cyan);border-color:#22d3ee66;background:#22d3ee12}
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.project-card{padding:0;overflow:hidden}
+.project-cover{
+  height:160px;background:linear-gradient(135deg,#102d4d,#102038 55%,#073c4a);
+  display:grid;place-items:center;position:relative;overflow:hidden;
+}
+.project-cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.cover-label{position:relative;z-index:1;font-size:34px;font-weight:900;text-shadow:0 3px 20px #000}
+.project-info{padding:20px}
+.project-info h3{font-size:17px;margin-bottom:7px}
+.project-info p{color:var(--muted);font-size:12px;line-height:1.6;margin-bottom:16px}
+.code-line{
+  display:flex;align-items:center;gap:8px;background:#070e18;border:1px solid #ffffff10;
+  border-radius:10px;padding:10px;min-width:0;
+}
+.code-line code{font-size:11px;color:#6ceaff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.copy-btn{border:0;background:#183b50;color:#75eaff;border-radius:7px;padding:8px 10px;font-size:11px;font-weight:800}
+.tag{display:inline-block;color:#72dff5;background:#22d3ee12;border-radius:6px;padding:5px 8px;font-size:10px;margin-bottom:12px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:35px}
+.donation-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:18px;align-items:start}
+.donation-card h3{font-size:18px;margin-bottom:10px}
+.donation-card p{color:var(--muted);font-size:13px;line-height:1.7}
+.donation-total{font-size:40px;font-weight:900;color:#69eaff;margin:20px 0 5px}
+.donation-list{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.donor{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px;border:1px solid #ffffff0d;background:#091321;border-radius:12px;
+}
+.donor-left{display:flex;align-items:center;gap:11px}
+.avatar{
+  width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#22d3ee,#416fff);
+  color:#04121d;display:grid;place-items:center;font-weight:900;
+}
+.donor-name{font-size:13px;font-weight:800}
+.donor-date{font-size:10px;color:var(--muted);margin-top:4px}
+.donor-value{font-size:13px;color:#65e8bd;font-weight:800}
+.demo-note{font-size:11px!important;color:#d7ae69!important;margin-top:14px}
+.donation-actions{margin-top:18px}
+footer{
+  border-top:1px solid var(--border);padding:28px 20px;text-align:center;
+  color:#71849e;font-size:11px;
+}
+.toast{
+  position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
+  background:#10283a;border:1px solid #22d3ee66;color:#8cefff;
+  padding:13px 18px;border-radius:12px;font-size:12px;opacity:0;
+  transition:.25s;z-index:200;pointer-events:none;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){
+  .nav-links{display:none;position:absolute;top:65px;left:0;right:0;
+    flex-direction:column;align-items:stretch;background:#0a1423;
+    border:1px solid var(--border);border-radius:16px;padding:10px}
+  .nav-links.open{display:flex}
+  .nav-links button{text-align:left}
+  .menu-toggle{display:block}
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:65px;gap:0}
+  .hero p{margin:auto}
+  .actions{justify-content:center}
+  .orbit-area{height:310px}
+  .orbit{width:225px;height:225px}
+  .orbit-logo{width:100px;height:100px;font-size:60px}
+  .stats{grid-template-columns:1fr;max-width:430px}
+  .features{grid-template-columns:1fr}
+  .projects-grid,.donation-layout{grid-template-columns:1fr}
+  .section{padding-left:15px;padding-right:15px}
+}
+</style>
+</head>
+<body>
+
+<div class="nav-wrap">
+<nav>
+  <div class="brand"><div class="logo">L</div>LOLA<span>HUB</span></div>
+  <div class="nav-links" id="navLinks">
+    <button class="active" data-page="home">Início</button>
+    <button data-page="projects">Projetos</button>
+    <button data-page="donations">Doações</button>
+    <button class="donate-nav" data-page="donations">Apoiar LolaHub</button>
+  </div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+</nav>
+</div>
+
+<main>
+<!-- INÍCIO -->
+<section class="page active" id="home">
+  <div class="hero">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> BEM-VINDO AO LOLAHUB</div>
+      <h1>SEU UNIVERSO.<br><span class="gradient">SUAS POSSIBILIDADES.</span></h1>
+      <p>Explore projetos, descubra novas ideias e acompanhe tudo o que está sendo criado no universo LolaHub.</p>
+      <div class="actions">
+        <button class="btn primary" data-go="projects">Explorar projetos →</button>
+        <button class="btn" data-go="donations">Apoiar o projeto</button>
+      </div>
+    </div>
+    <div class="orbit-area">
+      <div class="orbit">
+        <div class="orbit-logo">L</div>
+        <span class="orbit-point point1"></span>
+        <span class="orbit-point point2"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><strong>LOLAHUB</strong><span>Um universo de projetos</span></div>
+    <div class="stat"><strong>∞</strong><span>Ideias para explorar</span></div>
+    <div class="stat"><strong>COMUNIDADE</strong><span>Criando juntos</span></div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2>Feito para <span class="gradient">explorar.</span></h2>
+      <p>Um espaço para projetos, ferramentas e ideias.</p>
+    </div>
+    <div class="features">
+      <div class="feature"><div class="feature-icon">⌘</div><h3>Projetos</h3><p>Descubra projetos e veja seus detalhes em uma área dedicada.</p></div>
+      <div class="feature"><div class="feature-icon">◇</div><h3>Comunidade</h3><p>Um espaço para acompanhar e apoiar o crescimento do LolaHub.</p></div>
+      <div class="feature"><div class="feature-icon">↗</div><h3>Evolução</h3><p>Novas ideias e melhorias para tornar a experiência cada vez melhor.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETOS: abre dentro da mesma página -->
+<section class="page" id="projects">
+  <div class="section">
+    <div class="page-title">
+      <div class="eyebrow">BIBLIOTECA LOLAHUB</div>
+      <h2>Explore os <span class="gradient">projetos.</span></h2>
+      <p>Encontre projetos e copie os exemplos disponíveis.</p>
+    </div>
+    <div class="toolbar">
+      <input class="search" id="projectSearch" placeholder="Pesquisar projetos...">
+      <div class="filters" id="filters">
+        <button class="active" data-filter="Todos">Todos</button>
+        <button data-filter="Interfaces">Interfaces</button>
+        <button data-filter="Sistemas">Sistemas</button>
+        <button data-filter="Aprendizado">Aprendizado</button>
+      </div>
+    </div>
+    <div class="projects-grid" id="projectsGrid">
+      <article class="project-card" data-category="Interfaces" data-name="painel visual">
+        <div class="project-cover">
+          <div class="cover-label">LOLA UI</div>
+        </div>
+        <div class="project-info">
+          <span class="tag">INTERFACES</span>
+          <h3>Painel Visual</h3>
+          <p>Exemplo de estrutura visual para aprender a criar interfaces em Roblox Studio.</p>
+          <div class="code-line"><code>print("Bem-vindo ao LolaHub!")</code><button class="copy-btn" data-copy='print("Bem-vindo ao LolaHub!")'>Copiar</button></div>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="Sistemas" data-name="serviços roblox">
+        <div class="project-cover"><div class="cover-label">SYSTEM</div></div>
+        <div class="project-info">
+          <span class="tag">SISTEMAS</span>
+          <h3>Serviços Roblox</h3>
+          <p>Exemplo de como acessar o serviço de jogadores em seu próprio projeto.</p>
+          <div class="code-line"><code>local Players = game:GetService("Players")</code><button class="copy-btn" data-copy='local Players = game:GetService("Players")'>Copiar</button></div>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="Aprendizado" data-name="tween service">
+        <div class="project-cover"><div class="cover-label">MOTION</div></div>
+        <div class="project-info">
+          <span class="tag">APRENDIZADO</span>
+          <h3>Animações com Tween</h3>
+          <p>Conheça o serviço usado para criar transições suaves no Roblox Studio.</p>
+          <div class="code-line"><code>local TweenService = game:GetService("TweenService")</code><button class="copy-btn" data-copy='local TweenService = game:GetService("TweenService")'>Copiar</button></div>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="Interfaces" data-name="interface gui">
+        <div class="project-cover"><div class="cover-label">GUI DESIGN</div></div>
+        <div class="project-info">
+          <span class="tag">INTERFACES</span>
+          <h3>Interface GUI</h3>
+          <p>Comece a construir uma interface de usuário dentro do Roblox Studio.</p>
+          <div class="code-line"><code>local gui = Instance.new("ScreenGui")</code><button class="copy-btn" data-copy='local gui = Instance.new("ScreenGui")'>Copiar</button></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DOAÇÕES -->
+<section class="page" id="donations">
+  <div class="section">
+    <div class="page-title">
+      <div class="eyebrow">APOIE O LOLAHUB</div>
+      <h2>Faça parte dessa <span class="gradient">evolução.</span></h2>
+      <p>Cada apoio ajuda o projeto a continuar crescendo.</p>
+    </div>
+
+    <div class="donation-layout">
+      <div class="donation-card">
+        <h3>Seja um apoiador</h3>
+        <p>Em breve você poderá contribuir diretamente pelo Pix, com confirmação automática do pagamento.</p>
+        <div class="donation-total" id="donationTotal">R$ 0,00</div>
+        <p>Total de doações registradas</p>
+        <div class="donation-actions">
+          <button class="btn primary" id="donateButton">Quero apoiar →</button>
+        </div>
+        <p class="demo-note">A integração de pagamentos será adicionada na próxima etapa. Os dados desta demonstração não representam doações reais.</p>
+      </div>
+
+      <div class="donation-card">
+        <h3>♡ Mural de apoiadores</h3>
+        <p>As pessoas que ajudam a manter o LolaHub em evolução.</p>
+        <div class="donation-list" id="donorList">
+          <div class="donor">
+            <div class="donor-left"><div class="avatar">L</div><div><div class="donor-name">Exemplo de apoiador</div><div class="donor-date">Demonstração</div></div></div>
+            <div class="donor-value">R$ 10,00</div>
+          </div>
+          <div class="donor">
+            <div class="donor-left"><div class="avatar">A</div><div><div class="donor-name">Apoiador exemplo</div><div class="donor-date">Demonstração</div></div></div>
+            <div class="donor-value">R$ 5,00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 LOLAHUB · Criado para explorar novas possibilidades.</footer>
+<div class="toast" id="toast">Copiado com sucesso!</div>
+
 <script>
-fetch("./Lola-hub-ne-pai.txt")
-.then(r => r.text())
-.then(t => {
-  document.open();
-  document.write("<pre>" + t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") + "</pre>");
-  document.close();
+const pages = document.querySelectorAll(".page");
+const navButtons = document.querySelectorAll("[data-page]");
+const navLinks = document.getElementById("navLinks");
+const toast = document.getElementById("toast");
+
+function showToast(message){
+  toast.textContent = message;
+  toast.classList.add("show");
+  setTimeout(()=>toast.classList.remove("show"),2200);
+}
+
+function showPage(name){
+  pages.forEach(page=>page.classList.toggle("active",page.id===name));
+  navButtons.forEach(btn=>btn.classList.toggle("active",btn.dataset.page===name));
+  navLinks.classList.remove("open");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+navButtons.forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
+
+document.querySelectorAll("[data-go]").forEach(btn=>{
+  btn.addEventListener("click",()=>showPage(btn.dataset.go));
+});
+
+document.getElementById("menuToggle").addEventListener("click",()=>{
+  navLinks.classList.toggle("open");
+});
+
+// Copiar exemplos
+document.querySelectorAll("[data-copy]").forEach(btn=>{
+  btn.addEventListener("click",async()=>{
+    try{
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      showToast("Código copiado!");
+    }catch{
+      showToast("Não foi possível copiar neste navegador.");
+    }
+  });
+});
+
+// Filtro e pesquisa de projetos
+let currentFilter="Todos";
+const search=document.getElementById("projectSearch");
+const cards=[...document.querySelectorAll(".project-card")];
+
+function filterProjects(){
+  const term=search.value.toLowerCase().trim();
+  cards.forEach(card=>{
+    const matchesFilter=currentFilter==="Todos"||card.dataset.category===currentFilter;
+    const matchesSearch=card.dataset.name.includes(term)||card.innerText.toLowerCase().includes(term);
+    card.style.display=matchesFilter&&matchesSearch?"block":"none";
+  });
+}
+search.addEventListener("input",filterProjects);
+
+document.querySelectorAll("[data-filter]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll("[data-filter]").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    currentFilter=btn.dataset.filter;
+    filterProjects();
+  });
+});
+
+// Pagamentos serão conectados na próxima etapa.
+document.getElementById("donateButton").addEventListener("click",()=>{
+  showToast("Em breve: doação Pix pelo Mercado Pago!");
 });
 </script>
+</body>
+</html>
