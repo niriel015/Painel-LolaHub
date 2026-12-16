@@ -1,39 +1,10 @@
 
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LolaHub</title>
-<style>
-body {
-  margin: 0;
-  padding: 12px;
-  background: #0b0b0b;
-  color: #ddd;
-}
-pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  font-family: monospace;
-}
-</style>
-</head>
-<body>
-<pre id="codigo">Carregando...</pre>
 <script>
 fetch("./Lola-hub-ne-pai.txt")
-.then(response => {
-  if (!response.ok) throw new Error();
-  return response.text();
-})
-.then(text => {
-  document.getElementById("codigo").textContent = text;
-})
-.catch(() => {
-  document.getElementById("codigo").textContent =
-    "Erro ao carregar o arquivo.";
+.then(r => r.text())
+.then(t => {
+  document.open();
+  document.write("<pre>" + t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") + "</pre>");
+  document.close();
 });
 </script>
-</body>
-</html>
